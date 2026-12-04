@@ -1,6 +1,7 @@
 ---
 services:
   odoo:
+    container_name: odoo
     depends_on:
       db:
         condition: service_healthy
