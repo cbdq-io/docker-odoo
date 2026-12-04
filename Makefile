@@ -13,6 +13,9 @@ build:
 	  --tag ghcr.io/cbdq-io/odoo:$(TAG) \
 	  .
 
+changelog:
+	docker run --quiet --rm --volume "${PWD}:/mnt/source" --workdir /mnt/source ghcr.io/cbdq-io/gitchangelog > CHANGELOG.md
+
 clean:
 	docker compose down -t 0
 
