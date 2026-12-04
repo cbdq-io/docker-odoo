@@ -1,4 +1,8 @@
-TAG := $(shell date -u +"19-%Y%m%dT%HZ" )
+YEAR := 2026
+MONTH := 12
+INCREMENT := 1
+
+TAG := $(YEAR)$(MONTH)-$(INCREMENT)
 
 all: lint build test
 
@@ -32,12 +36,4 @@ tag:
 	@echo $(TAG)
 test:
 	docker compose up -d --wait odoo
-	docker compose exec odoo /usr/local/bin/restore.sh -a secret -d odoo -f /mnt/restore/odoo.zip
-	docker compose exec odoo /usr/local/bin/backup.sh -a secret -d odoo -f /tmp/test-backup.zip
-	docker compose exec odoo ls -l /tmp/test-backup.zip
-
-trivy:
-	trivy image --ignore-unfixed odoo:latest
-
-update-trivy-ignore:
-	trivy image --format json --ignore-unfixed --severity HIGH,CRITICAL odoo:latest | jq -r '.Results[1].Vulnerabilities[].VulnerabilityID' | sort -u | tee .trivyignore
+	pytest -v
