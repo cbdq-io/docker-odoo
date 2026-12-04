@@ -1,7 +1,7 @@
 # Changelog
 
 
-## Unreleased
+## 202612-1 (2026-12-04)
 
 ### Fix
 
